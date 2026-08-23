@@ -1,0 +1,18 @@
+{
+  "name": "Show Your Work Calculator",
+  "short_name": "Show Work Calc",
+  "description": "A calculator that shows every step so students can learn how the answer is reached.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
