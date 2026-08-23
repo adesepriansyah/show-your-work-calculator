@@ -50,13 +50,15 @@ show-your-work-calculator/
 ├── public/
 │   └── vite.svg
 ├── src/
-│   ├── components/
-│   │   ├── App.tsx              # Root layout
-│   │   ├── Calculator.tsx       # Main calculator container
-│   │   ├── Display.tsx          # Current expression and result
-│   │   ├── Keypad.tsx           # Button grid
-│   │   └── StepView.tsx         # Step-by-step breakdown
-│   ├── parser/
+  │   ├── components/
+  │   │   ├── App.tsx              # Root layout
+  │   │   ├── Calculator.tsx       # Main calculator container (also hosts Practice Mode)
+  │   │   ├── Display.tsx          # Current expression and result
+  │   │   ├── Keypad.tsx           # Button grid
+  │   │   └── StepView.tsx         # Step-by-step breakdown
+  │   ├── game/
+  │   │   └── problems.ts          # Random arithmetic problem generator
+  │   ├── parser/
 │   │   ├── tokenizer.ts         # Split input string into tokens
 │   │   ├── parser.ts            # Build AST from tokens
 │   │   ├── evaluator.ts         # Compute numeric result
@@ -71,7 +73,8 @@ show-your-work-calculator/
 │   └── vite-env.d.ts
 ├── tests/
 │   ├── parser.test.ts           # Parser + evaluator tests
-│   └── steps.test.ts            # Step generator tests
+│   ├── steps.test.ts            # Step generator tests
+│   └── problems.test.ts         # Practice problem generator tests
 ├── index.html
 ├── package.json
 ├── vite.config.ts
@@ -133,6 +136,28 @@ export function StepView({ steps }: { steps: Step[] }) {
   - Add camera/handwriting input in MVP.
   - Add graphing, algebra solving, or quizzes in MVP.
   - Build separate native iOS/Android apps.
+
+## MVP Scope
+In:
+- Basic arithmetic: +, −, ×, ÷, parentheses, exponents, order of operations.
+- Step-by-step breakdown with one clear explanation per step.
+- Practice Mode: random arithmetic problems with answer checking and streak tracking.
+- History of recent calculations.
+- PWA installability (works offline, responsive on phone/desktop).
+- Keyboard input on desktop.
+
+Out for now:
+- Advanced math (algebraic solving, calculus, matrices).
+- Graphing.
+- Handwriting / camera input.
+- Accounts, sync, or cloud storage.
+- Spaced repetition or curriculum-aligned quizzes beyond the simple practice game.
+
+## Not Doing (and Why)
+- **Algebraic equation solving** — Most students’ daily need is evaluating expressions, not solving for x. We can add this later if validation shows demand.
+- **Camera / handwriting input** — Heavy technical lift; typed expressions cover the daily-use case and keep the MVP fast to build.
+- **Native iOS/Android apps** — PWA gets cross-platform coverage for near-zero extra cost. Build native only if PWA usage proves it.
+- **Spaced repetition / curriculum quizzes** — Practice Mode covers the core game loop; richer tutoring features can follow once the habit is proven.
 
 ## Success Criteria
 - [ ] `npm run build` completes without errors.
