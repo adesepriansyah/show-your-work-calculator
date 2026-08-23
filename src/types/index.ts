@@ -43,3 +43,9 @@ export interface EvaluationResult {
   result: number
   steps: Step[]
 }
+
+export interface Problem {
+  expression: string
+  answer: number
+}
+
